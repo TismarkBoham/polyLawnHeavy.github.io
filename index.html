@@ -1,208 +1,59 @@
 <!DOCTYPE html>
-<html lang="en">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Polylawn — Site Suitability</title>
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Polylawn: a lawn plan for your yard</title>
 <style>
-  body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
-         max-width: 640px; margin: 60px auto; padding: 0 20px; color: #1a1a1a; }
-  h1 { font-size: 18px; margin-bottom: 18px; }
-  .row { display: flex; gap: 8px; flex-wrap: wrap; }
-  input[type=text] { flex: 1; min-width: 220px; padding: 10px 12px; font-size: 15px;
-          border: 1px solid #ccc; border-radius: 6px; font-family: inherit; }
-  .field { display: flex; align-items: center; gap: 8px; font-size: 13px; color: #555; }
-  .field input { width: 64px; padding: 8px 10px; font-size: 14px; border: 1px solid #ccc;
-          border-radius: 6px; font-family: inherit; }
-  button { padding: 10px 18px; font-size: 15px; border: none; border-radius: 6px;
-           background: #2d7a4f; color: #fff; cursor: pointer; font-family: inherit; }
-  button:disabled { background: #9bc2ab; }
-  #progress-wrap { margin-top: 14px; display: none; }
-  #progress-track { height: 6px; background: #e6e6e6; border-radius: 3px; overflow: hidden; }
-  #progress-fill { height: 6px; width: 0%; background: #2d7a4f; transition: width .3s ease; }
-  #progress-label { font-size: 12px; color: #767676; margin-top: 6px; }
-  #status { font-size: 13px; color: #b91c1c; margin-top: 10px; min-height: 16px; }
-  #data-notice { display: none; font-size: 12px; color: #854f0b; background: #faf3e6;
-                 border: 1px solid #f0dcb0; border-radius: 6px; padding: 8px 12px; margin-top: 10px; line-height: 1.6; }
-  #out { margin-top: 24px; display: none; }
-  .stat-row { margin-bottom: 8px; }
-  .stat-row-label { font-size: 10px; text-transform: uppercase; letter-spacing: .5px; color: #999; margin-bottom: 4px; }
-  .stat-chip { display: inline-block; font-size: 11px; background: #f3f3f1; border: 1px solid #e2e2e2;
-               border-radius: 6px; padding: 4px 8px; color: #444; margin: 0 5px 5px 0; }
-  .stat-chip b { color: #1a1a1a; }
-  .loc-name { font-size: 15px; font-weight: 700; margin-bottom: 10px; }
-  .section-title { font-size: 15px; font-weight: 700; margin: 24px 0 2px; }
-  .section-sub { font-size: 12px; color: #767676; margin-bottom: 12px; }
-  .card { border: 1px solid #ddd; border-radius: 8px; padding: 12px 16px; margin-bottom: 10px; cursor: pointer; }
-  .card.rank1 { border-color: #2d7a4f; background: #eef7f1; }
-  .name { font-weight: 700; font-size: 15px; display: inline-block; }
-  .tag { display: inline-block; font-size: 10px; font-weight: 700; padding: 2px 7px;
-         border-radius: 10px; margin-left: 6px; vertical-align: middle; }
-  .tag-grass  { background: #e8f5ee; color: #2d7a4f; }
-  .tag-flower { background: #fbeaf0; color: #993556; }
-  .tag-crop   { background: #faeeda; color: #854f0b; }
-  .score { font-size: 22px; font-weight: 700; color: #2d7a4f; float: right; }
-  .sub { font-size: 11px; color: #767676; margin-top: 6px; }
-  .why { font-size: 11px; color: #b45309; margin-top: 3px; }
-  .roles { margin-top: 8px; }
-  .role-badge { display: inline-block; font-size: 10px; font-weight: 600; background: #eaf1fb;
-                color: #1d4d85; padding: 2px 8px; border-radius: 10px; margin: 2px 4px 0 0; }
-  .expand-hint { font-size: 10px; color: #999; margin-top: 8px; }
-  .detail { display: none; margin-top: 12px; padding-top: 12px; border-top: 1px solid #e2e2e2; }
-  .detail.open { display: block; }
-  .detail-row { display: flex; justify-content: space-between; align-items: center; padding: 4px 0; font-size: 12px; }
-  .detail-label { color: #555; }
-  .detail-val { color: #999; font-size: 11px; margin-left: 6px; }
-  .detail-score { font-weight: 700; width: 30px; text-align: right; }
-  .detail-bar-wrap { flex: 1; height: 4px; background: #e6e6e6; border-radius: 2px; margin: 0 10px; }
-  .detail-bar { height: 4px; border-radius: 2px; background: #2d7a4f; }
-  details.full-list { margin-top: 30px; }
-  details.full-list > summary { cursor: pointer; font-size: 14px; font-weight: 700; padding: 10px 0;
-                                 border-top: 1px solid #e2e2e2; }
-</style>
-</head>
-<body>
-
-<h1>What should I plant on my lawn?</h1>
-<div class="row">
-  <input type="text" id="address" placeholder="Enter an address">
-  <button id="btn" onclick="run()">Check</button>
+:root{--g:#2d7a4f;--gl:#e8f3ec;--ink:#1d2a24;--mute:#5d6b64;--line:#dfe5e1;--bg:#f7f8f5;--amb:#b4701a;--ambl:#fbf3e4}
+*{box-sizing:border-box}body{margin:0;font:16px/1.55 -apple-system,"Segoe UI",Roboto,Arial,sans-serif;color:var(--ink);background:var(--bg)}
+header{background:#fff;border-bottom:1px solid var(--line);position:sticky;top:0;z-index:5}
+.bar{max-width:880px;margin:0 auto;padding:12px 20px;display:flex;align-items:center;gap:20px;flex-wrap:wrap}
+.logo{font-weight:800;color:var(--g);font-size:19px}nav{display:flex;gap:6px;margin-left:auto}
+nav button{border:0;background:none;padding:8px 12px;border-radius:8px;font:inherit;font-size:14px;color:var(--mute);cursor:pointer}
+nav button.on{background:var(--gl);color:var(--g);font-weight:700}
+main{max-width:880px;margin:0 auto;padding:24px 20px 80px}.view{display:none}.view.on{display:block}
+h1{font-size:28px;margin:6px 0 6px;line-height:1.2}h2{font-size:21px;margin:0 0 8px}h3{font-size:16px;margin:0 0 4px}
+.lead{color:var(--mute);margin:0 0 20px}.card{background:#fff;border:1px solid var(--line);border-radius:14px;padding:20px;margin-bottom:16px}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:14px}@media(max-width:620px){.grid2,.stats{grid-template-columns:1fr 1fr!important}.grid2{grid-template-columns:1fr!important}}
+label{display:block;font-size:13px;color:var(--mute);font-weight:600}label input,label select{display:block;width:100%;margin-top:4px;padding:10px;border:1px solid #cfd8d3;border-radius:8px;font:inherit;color:var(--ink);background:#fff}
+.btn{background:var(--g);color:#fff;border:0;border-radius:10px;padding:12px 22px;font:inherit;font-weight:700;cursor:pointer}.btn:disabled{opacity:.6}
+.sm{font-size:13px;color:var(--mute)}.note{background:var(--ambl);border:1px solid #f0dcb0;color:#7a4b0c;border-radius:10px;padding:10px 14px;font-size:13px;margin:12px 0}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:16px 0}.stat{background:var(--gl);border-radius:12px;padding:14px}
+.stat b{display:block;font-size:26px;line-height:1.1;color:var(--g)}.stat span{font-size:12px;color:var(--mute)}
+details{background:#fff;border:1px solid var(--line);border-radius:14px;margin-bottom:12px}summary{padding:16px 20px;font-weight:700;cursor:pointer;list-style:none}
+summary::after{content:"+";float:right;color:var(--g);font-size:20px;line-height:1}details[open]>summary::after{content:"–"}.body{padding:0 20px 18px}
+.plant{display:flex;gap:12px;align-items:flex-start;padding:12px 0;border-top:1px solid var(--line)}.plant:first-child{border-top:0}
+.pct{min-width:54px;font-weight:800;font-size:20px;color:var(--g)}.tag{display:inline-block;font-size:11px;font-weight:700;padding:2px 8px;border-radius:99px;margin-left:6px;background:var(--gl);color:var(--g)}
+.tag.Flower{background:#fbeaf0;color:#993556}.tag.Crop{background:#faeeda;color:#854f0b}
+.bar2{height:10px;border-radius:99px;display:flex;overflow:hidden;margin:6px 0 4px}.chips span{display:inline-block;font-size:12px;border:1px solid var(--line);border-radius:6px;padding:2px 7px;margin:3px 4px 0 0}
+table{width:100%;border-collapse:collapse;font-size:14px}th,td{padding:8px 6px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}th{color:var(--mute);font-size:12px;text-transform:uppercase;letter-spacing:.04em}
+.big{font-size:54px;font-weight:800;color:var(--g);line-height:1}.good{color:var(--g);font-weight:700}.warn{color:var(--amb);font-weight:700}
+.heat td{text-align:center;font-size:12px;padding:6px 2px}.grp td{background:var(--gl);font-weight:700}
+input[type=range]{width:100%;margin:6px 0 14px;accent-color:var(--g);padding:0;border:0}
+</style></head><body>
+<header><div class="bar"><span class="logo">🌱 Polylawn</span><nav>
+<button data-v="plan" class="on">Your plan</button><button data-v="proof">Proof it works</button><button data-v="tuning">How tuning works</button></nav></div></header>
+<main>
+<section class="view on" id="v-plan">
+<h1>A lawn plan for your yard</h1>
+<p class="lead">Tell us about your yard. We pick from 88 low-growing grasses, flowers, clovers and herbs and show what to plant, when, and what you could save.</p>
+<div class="card"><label>Your address<input id="addr" placeholder="e.g. 123 Main St, Minneapolis, MN"></label>
+<div class="grid2" style="margin-top:14px">
+<label>Lawn size (sq ft)<input id="area" type="number" min="100" value="5000"></label>
+<label>Sun<select id="sun"><option value="0">Mostly sunny</option><option value="40">Part shade</option><option value="75">Mostly shade</option></select></label>
+<label>Foot traffic<select id="trf"><option value="10">Light</option><option value="40">Moderate (kids, pets)</option><option value="75">Heavy (play area, path)</option></select></label>
+<label>How much will you mow?<select id="willing"><option value="4">As little as possible (1–4×/yr)</option><option value="8">About monthly in season</option><option value="20">Weekly or every other week</option></select></label>
+<label>Look you want<select id="look"><option value="tidy">Tidy and green</option><option value="natural">Natural, with flowers</option></select></label>
 </div>
-
-<details style="margin-top:10px">
-  <summary style="cursor:pointer;font-size:13px;color:#767676">Advanced options (shade, traffic, mowing, fertilizer)</summary>
-  <div class="row" style="margin-top:10px">
-    <div class="field">
-      <label for="shade">Shade cover</label>
-      <input type="number" id="shade" min="0" max="100" value="0"><span>%</span>
-    </div>
-    <div class="field">
-      <label for="traffic">Foot traffic</label>
-      <input type="number" id="traffic" min="0" max="100" value="0"><span>%</span>
-    </div>
-    <div class="field">
-      <label for="mowFreq">Mowing</label>
-      <input type="number" id="mowFreq" min="0" max="52" value="20"><span>×/yr</span>
-    </div>
-    <div class="field">
-      <label for="fertFreq">Fertilizer</label>
-      <input type="number" id="fertFreq" min="0" max="12" value="0"><span>×/yr</span>
-    </div>
-  </div>
-  <div class="section-sub" style="margin-top:8px">Mowing and fertilizer are management choices, not fixed site conditions — they often shape what actually survives more than soil or climate do.</div>
-</details>
-
-<div id="progress-wrap">
-  <div id="progress-track"><div id="progress-fill"></div></div>
-  <div id="progress-label">Starting…</div>
-</div>
-<div id="status"></div>
-<div id="data-notice"></div>
-
-<div id="out">
-  <div class="loc-name" id="loc-name"></div>
-
-  <div class="section-title">Recommended for your lawn</div>
-  <div class="section-sub" id="mix-sub"></div>
-  <div id="mix-cards"></div>
-
-  <details class="full-list">
-    <summary>Full technical analysis</summary>
-    <div class="section-sub" style="margin-top:10px">Site data, the complete resilience mix across 20 stress conditions, and all species ranked.</div>
-    <div class="section-title" style="font-size:13px;margin-top:16px">Site data</div>
-    <div id="stat-grid"></div>
-    <div class="section-title" style="font-size:13px;margin-top:20px">Complete resilience mix</div>
-    <div id="full-mix-cards"></div>
-    <div class="section-title" style="font-size:13px;margin-top:20px" id="full-summary">Full ranking — all species</div>
-    <div id="full-cards"></div>
-  </details>
-
-  <details class="full-list">
-    <summary>Validation — how do we know this is accurate?</summary>
-    <div class="section-sub" style="margin-top:10px">
-      This is a real, re-runnable test against a specific published finding — not a claimed accuracy
-      number. It fetches live climate and soil data for the University of Minnesota's turfgrass research
-      site in St. Paul, MN, scores all species under low- and high-input management using this tool's own
-      engine, and checks the result against
-      <a href="https://experts.umn.edu/en/publications/performance-of-low-input-turfgrass-species-as-affected-by-mowing-/" target="_blank">Braun &amp; Watkins et al. (2016, HortScience)</a>,
-      a field trial run at that exact site that measured how turfgrass species actually performed across
-      mowing and nitrogen regimes.
-    </div>
-    <button class="action-btn" id="bench-btn" onclick="runBenchmark()" style="padding:8px 16px;font-size:13px;border:1px solid #ccc;border-radius:6px;background:#fff;color:#2d7a4f;cursor:pointer;margin-top:6px">Run benchmark test</button>
-    <div id="bench-status" style="font-size:12px;color:#767676;margin-top:8px"></div>
-    <div id="bench-results" style="margin-top:12px"></div>
-
-    <div class="section-title" style="font-size:14px;margin-top:28px;padding-top:16px;border-top:1px solid #e2e2e2">Test against UMN lawn composition data</div>
-    <div class="section-sub">
-      For when you have real observed plant composition from the UMN lawn composition project. Enter the
-      site's conditions and paste what was actually observed growing there — this checks whether species
-      this tool scored higher actually had higher observed cover.
-    </div>
-    <div class="row" style="margin-top:8px">
-      <input type="text" id="val-address" placeholder="Site address (blank = reuse last address checked above)">
-    </div>
-    <div class="row" style="margin-top:8px">
-      <div class="field"><label for="val-shade">Shade</label><input type="number" id="val-shade" min="0" max="100" value="0"><span>%</span></div>
-      <div class="field"><label for="val-mow">Mowing</label><input type="number" id="val-mow" min="0" max="52" value="20"><span>×/yr</span></div>
-      <div class="field"><label for="val-fert">Fertilizer</label><input type="number" id="val-fert" min="0" max="12" value="0"><span>×/yr</span></div>
-    </div>
-    <textarea id="val-composition" rows="6" style="width:100%;margin-top:8px;padding:10px;font-family:inherit;font-size:13px;border:1px solid #ccc;border-radius:6px;box-sizing:border-box" placeholder="One species per line, as: Species name: percent cover
-
-Kentucky Bluegrass: 45
-Hard Fescue: 30
-Dutch White Clover: 15
-Dandelion: 10"></textarea>
-    <button class="action-btn" id="val-btn" onclick="runValidation()" style="padding:8px 16px;font-size:13px;border:1px solid #ccc;border-radius:6px;background:#fff;color:#2d7a4f;cursor:pointer;margin-top:8px">Compare to observed data</button>
-    <div id="val-status" style="font-size:12px;color:#767676;margin-top:8px"></div>
-    <div id="val-results" style="margin-top:12px"></div>
-
-    <div class="section-sub" style="margin-top:20px;padding-top:16px;border-top:1px solid #e2e2e2;line-height:1.6">
-      <b>The benchmark above is a spot-check; this tool is the real thing.</b> UMN's Low Input Turf program
-      (<a href="https://lowinputturf.umn.edu" target="_blank">lowinputturf.umn.edu</a>) and NTEP-DB are the
-      actual gold-standard ground-truth source. NTEP-DB isn't a public API, so nothing here pulls it in
-      automatically — but once you have composition data in hand (from NTEP-DB exports, published trial
-      tables, or your own field surveys), paste it above, one site at a time, to see how this tool's
-      predictions hold up. Run it across several sites and years and the pattern in the correlation numbers
-      — not any single run — is what should drive recalibrating the plant tolerance ranges.
-    </div>
-  </details>
-</div>
-
+<p class="sm" style="margin:16px 0 6px"><b>What you do today</b> (used to estimate savings)</p>
+<div class="grid2"><label>Mowings per year now<input id="curMow" type="number" min="0" value="25"></label>
+<label>Do you water the lawn?<select id="curWater"><option value="yes">Yes</option><option value="no">No</option></select></label>
+<label>Fertilizer applications per year<input id="curFert" type="number" min="0" value="2"></label></div>
+<p style="margin:18px 0 0"><button class="btn" id="go">Make my plan</button> <span class="sm" id="stat"></span></p></div>
+<div id="out"></div>
+</section>
+<section class="view" id="v-proof"></section>
+<section class="view" id="v-tuning"></section>
+</main>
 <script>
-// ══════════════════════════════════════════════════════════════════
-// FACTOR FRAMEWORK
-// ══════════════════════════════════════════════════════════════════
-// Climate:        GDD (single target, no variety needed) · Rainfall (extremes) · Temp hi/lo (extremes)
-// Soil chemical:   pH (extremes) · CEC (extremes) · Nitrogen (extremes)
-// Soil physical:   Texture/structure/compaction/density + water-holding (extremes, one combined axis)
-//                  · Slope (extremes) · Shade (extremes) · Traffic (extremes)
-// Management:      Mowing frequency (extremes) · Fertilizer frequency (adjusts effective Nitrogen)
-//
-// Management inputs matter as much as -- often more than -- soil and
-// climate for what a lawn actually ends up looking like: a site with
-// perfect soil pH still ends up 100% Kentucky Bluegrass if it's mowed
-// weekly and fertilized heavily, and a site with mediocre soil can grow
-// a diverse flowering mix if mowing is infrequent. So mowing frequency is
-// scored as its own axis (same tolerance-based mechanism as shade/traffic),
-// and fertilizer frequency doesn't get a separate axis -- it directly
-// shifts the EFFECTIVE nitrogen value used everywhere Nitrogen is scored,
-// since that's mechanistically what fertilizing actually does.
-//
-// GDD is the one "green" factor: every plant is scored against the site's
-// single typical annual GDD value, no extreme-picking needed.
-// Every other factor is "yellow": scored against the site's TYPICAL value
-// for the full ranking below, AND against the site's EXTREMES (or the
-// plant's own tolerance spectrum, for spatial/management factors with no
-// single site number) to build the resilience mix — 2 specialist picks
-// per factor, 10 factors × 2 = 20 stress conditions.
-//
-// Data sources:
-//   Rain + temp extremes   -> Open-Meteo ERA5 archive, monthly climatology
-//   pH, CEC, Nitrogen       -> SoilGrids v2.0, 0-5cm
-//   Texture (clay%), bulk density, organic carbon -> SoilGrids v2.0, 0-5cm
-//   Slope                   -> Open-Meteo Elevation API (5-point local gradient)
-//   Shade, Traffic, Mowing, Fertilizer -> user input
-// ══════════════════════════════════════════════════════════════════
 
 // Base plant data. nLo/nHi (nitrogen), drainageTol, and slopeTol are NOT
 // hand-authored per species -- separate literature-sourced thresholds for
@@ -348,8 +199,6 @@ var PLANTS_BASE = [
     rainLo: 5,  rainHi: 14, phLo: 6.0, phHi: 7.5, gddLo: 2000, gddHi: 5000, cecLo: 8,  cecHi: 25, shadeTol: 6, trafficTol: 7 },
   { name: 'Strawberry Clover',    cat: 'Crop', type: 'Very low, salt/wet tolerant',
     rainLo: 10, rainHi: 20, phLo: 6.0, phHi: 8.0, gddLo: 2000, gddHi: 5500, cecLo: 8,  cecHi: 25, shadeTol: 4, trafficTol: 6 },
-  { name: 'Alsike Clover',        cat: 'Crop', type: 'Moist-tolerant forage clover',
-    rainLo: 12, rainHi: 20, phLo: 5.5, phHi: 7.5, gddLo: 1800, gddHi: 4500, cecLo: 8,  cecHi: 25, shadeTol: 5, trafficTol: 5 },
   { name: 'Kura Clover',          cat: 'Crop', type: 'Persistent, drought/cold tolerant clover',
     rainLo: 6,  rainHi: 14, phLo: 6.0, phHi: 7.5, gddLo: 1800, gddHi: 4500, cecLo: 8,  cecHi: 24, shadeTol: 5, trafficTol: 6 },
   { name: 'Crimson Clover',       cat: 'Crop', type: 'Annual cover-crop clover',
@@ -394,11 +243,13 @@ var PLANTS_BASE = [
     rainLo: 0,  rainHi: 6,  phLo: 6.0, phHi: 8.0, gddLo: 2500, gddHi: 6000, cecLo: 5,  cecHi: 15, shadeTol: 2, trafficTol: 3 },
   { name: 'Golden Oregano',       cat: 'Crop', type: 'Low ornamental/culinary herb mat',
     rainLo: 3,  rainHi: 10, phLo: 6.0, phHi: 8.0, gddLo: 2200, gddHi: 5500, cecLo: 5,  cecHi: 16, shadeTol: 4, trafficTol: 3 },
-  { name: 'Buckwheat',            cat: 'Crop', type: 'Fast-growing cover crop, quick N-scavenger',
-    rainLo: 8,  rainHi: 16, phLo: 5.0, phHi: 7.0, gddLo: 2500, gddHi: 6000, cecLo: 6,  cecHi: 20, shadeTol: 3, trafficTol: 2 },
-  { name: 'Partridge Pea',        cat: 'Crop', type: 'Native nitrogen-fixing annual legume',
-    rainLo: 6,  rainHi: 14, phLo: 5.5, phHi: 7.5, gddLo: 2500, gddHi: 6000, cecLo: 5,  cecHi: 18, shadeTol: 3, trafficTol: 2 },
+  { name: 'Subterranean Clover',  cat: 'Crop', type: 'Very low self-burying nitrogen-fixing annual',
+    rainLo: 10, rainHi: 20, phLo: 5.5, phHi: 7.0, gddLo: 2500, gddHi: 6000, cecLo: 8,  cecHi: 25, shadeTol: 5, trafficTol: 5 },
 ];
+// Buckwheat (confirmed 24-36in unmown), Alsike Clover (16-40in), and
+// Partridge Pea (12-36in) were removed after a height check found they
+// don't actually meet this tool's core "low-growing" premise -- see the
+// Validation section for how that check works and how to re-run it.
 
 // Derive nitrogen preference, drainage tolerance, slope suitability, and
 // mowing tolerance from each plant's existing profile (see rationale in
@@ -463,6 +314,7 @@ function siScore(site, p) {
 // ── Progress bar ──────────────────────────────────────────────────
 var progress = 0;
 var lastGeo = null; // reused by the validation tool below if its address field is left blank
+var lastMixList = []; // reused by the GBIF geographic plausibility check
 function setProgress(pct, label) {
   progress = Math.max(progress, pct);
   document.getElementById('progress-fill').style.width = progress + '%';
@@ -533,7 +385,8 @@ async function fetchClimate(lat, lon) {
     driestMonthIn: Math.min.apply(null, validPrecip),
     wettestMonthIn: Math.max.apply(null, validPrecip),
     hottestMonthF: Math.max.apply(null, validTmax),
-    coldestMonthF: Math.min.apply(null, validTmin)
+    coldestMonthF: Math.min.apply(null, validTmin),
+    monthlyTminF: monthlyTminF
   };
 }
 
@@ -633,445 +486,268 @@ async function fetchSlope(lat, lon) {
   } catch (err) { clearTimeout(t); return null; }
 }
 
-// ── Shared card rendering ────────────────────────────────────────────
-var VAR_META = {
-  rain:     { label: 'Rain (typical)',     unit: '"',          fmt: function (v) { return v.toFixed(1); } },
-  gdd:      { label: 'Growing degree days', unit: '',          fmt: function (v) { return Math.round(v); } },
-  ph:       { label: 'Soil pH',             unit: '',          fmt: function (v) { return v.toFixed(1); } },
-  cec:      { label: 'Soil CEC',            unit: ' cmol/kg',  fmt: function (v) { return v.toFixed(1); } },
-  nitrogen: { label: 'Soil nitrogen (mgmt-adjusted)', unit: ' g/kg', fmt: function (v) { return v.toFixed(1); } },
-  drainage: { label: 'Soil texture (clay)', unit: '% clay',    fmt: function (v) { return v.toFixed(0); } },
-  slope:    { label: 'Slope',               unit: '%',         fmt: function (v) { return v.toFixed(1); } },
-  shade:    { label: 'Shade cover',         unit: '%',         fmt: function (v) { return Math.round(v); } },
-  traffic:  { label: 'Foot traffic',        unit: '%',         fmt: function (v) { return Math.round(v); } },
-  mowing:   { label: 'Mowing frequency',    unit: '×/yr',      fmt: function (v) { return Math.round(v); } },
+
+
+// ════════════════════════════════════════════════════════════════
+// APP: personalised plan, proof page, tuning page
+// ════════════════════════════════════════════════════════════════
+var $=function(i){return document.getElementById(i);};
+var MONTHS=['January','February','March','April','May','June','July','August','September','October','November','December'];
+function esc(s){return String(s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];});}
+function usd(n){return '$'+Math.round(n).toLocaleString();}
+
+// --- Estimated mowings per year (planning estimates by growth habit, NOT measured values) ---
+var MOW_NONE=['Creeping Thyme','Wild Thyme','Creeping Phlox','Moss Phlox','Candytuft','Rock Cress','Basket-of-Gold',"Dwarf Baby's Breath",'Moss Verbena','Prairie Verbena','Sweet Woodruff','Thyme-leaf Sandwort','Pussytoes','Silvery Cinquefoil','Corsican Mint','Creeping Savory','Prostrate Rosemary','Winter Savory','Wood Sorrel',"Miner's Lettuce",'Wild Strawberry','Alpine Strawberry','Sheep Sorrel','Golden Oregano','Dwarf Comfrey',"Lamb's Ear",'Blue-star Creeper','Trailing Evening Primrose','Prairie Smoke','Golden Ragwort'];
+var MOW_LOW=['Chewings Fescue','Creeping Red Fescue','Hard Fescue','Sheep Fescue','Idaho Fescue','Prairie Junegrass','Blue Grama','Sideoats Grama','Curly Mesquite','Texas Bluegrass','Pennsylvania Sedge','Buffalograss'];
+var MOW_MID=['Dutch White Clover','Microclover','Strawberry Clover','Kura Clover','Subterranean Clover','Crimson Clover','Black Medic','Birdsfoot Trefoil','Self-Heal','Lance-leaf Selfheal','English Daisy','Lawn Daisy','Lawn Speedwell','Creeping Veronica','Roman Chamomile','Common Yarrow','Woolly Yarrow','Common Violet','Confederate Violet','Wild Marjoram','Chives'];
+var MOW_WARM=['Bermudagrass','Zoysiagrass','Centipedegrass','Bahiagrass'];
+function mows(p){var n=p.name;return MOW_NONE.indexOf(n)>=0?1:MOW_LOW.indexOf(n)>=0?4:MOW_MID.indexOf(n)>=0?10:MOW_WARM.indexOf(n)>=0?16:p.cat==='Grass'?20:p.cat==='Flower'?3:4;}
+function pen(p,willing){var m=mows(p);return m<=willing?1:Math.max(0.6,willing/m);}
+function isClover(p){return /clover|medic|trefoil/i.test(p.name);}
+
+// --- Resilience mix: 2 specialists for each stress condition (same logic as before) ---
+function makeMix(ranked,cl){
+  var dEq=cl.driestMonthIn*3,wEq=cl.wettestMonthIn*3;
+  var pool=ranked.filter(function(r){return r.si>=40;});if(pool.length<2)pool=ranked;
+  function pk(c){return pool.slice().sort(c).slice(0,2);}
+  var P=[['Dry spells',function(a,b){return rangeScore(dEq,b.plant.rainLo,b.plant.rainHi,2)-rangeScore(dEq,a.plant.rainLo,a.plant.rainHi,2);}],
+         ['Heavy rain',function(a,b){return rangeScore(wEq,b.plant.rainLo,b.plant.rainHi,2)-rangeScore(wEq,a.plant.rainLo,a.plant.rainHi,2);}]];
+  [['Heat waves','gddHi',-1],['Cold snaps','gddLo',1],['Acidic soil','phLo',1],['Alkaline soil','phHi',-1],['High-CEC soil','cecHi',-1],['Low-CEC soil','cecLo',1],
+   ['Nitrogen-rich soil','nHi',-1],['Nitrogen-poor soil','nLo',1],['Heavy soil','drainageTol',-1],['Sandy soil','drainageTol',1],['Steep slopes','slopeTol',-1],['Flat areas','slopeTol',1],
+   ['High traffic','trafficTol',-1],['Low traffic','trafficTol',1],['Shade','shadeTol',-1],['Full sun','shadeTol',1],['Frequent mowing','mowTol',-1],['Low mowing','mowTol',1]
+  ].forEach(function(x){P.push([x[0],function(a,b){return x[2]*(a.plant[x[1]]-b.plant[x[1]]);}]);});
+  var roles={};P.forEach(function(q){pk(q[1]).forEach(function(r){(roles[r.plant.name]=roles[r.plant.name]||[]).push(q[0]);});});
+  return roles;
+}
+
+// --- Build the planting mix for this person ---
+function buildPlan(ranked,roles,look,willing,shadePct){
+  var comp=look==='natural'?{Grass:35,Crop:30,Flower:35}:{Grass:65,Crop:25,Flower:10};
+  var take=look==='natural'?{Grass:2,Crop:2,Flower:3}:{Grass:2,Crop:2,Flower:1};
+  var cand=ranked.filter(function(r){return !/annual/i.test(r.plant.type);}).map(function(r){
+    var rl=roles[r.plant.name]||[];return {plant:r.plant,si:r.si,subs:r.subs,roles:rl,adj:r.si*pen(r.plant,willing)*((shadePct<10&&/shade/i.test(r.plant.type))?0.7:1)+Math.min(12,rl.length*3)};});
+  var groups=[];
+  [45,30,0].some(function(th){
+    groups=Object.keys(comp).map(function(cat){
+      var list=cand.filter(function(c){return c.plant.cat===cat&&c.adj>=th;}).sort(function(a,b){return b.adj-a.adj;});
+      var ch=list.slice(0,take[cat]);
+      if(cat==='Crop'&&!ch.some(function(c){return isClover(c.plant);})){var cl=list.find(function(c){return isClover(c.plant);});if(cl){if(ch.length>=take[cat])ch[ch.length-1]=cl;else ch.push(cl);}}
+      return {cat:cat,items:ch};}).filter(function(g){return g.items.length;});
+    return groups.length>0;});
+  var total=groups.reduce(function(s,g){return s+comp[g.cat];},0),out=[];
+  groups.forEach(function(g){var sh=comp[g.cat]/total*100,sum=g.items.reduce(function(s,c){return s+c.adj;},0);g.items.forEach(function(c){c.pct=sh*c.adj/sum;out.push(c);});});
+  var fl=out.map(function(c){return Math.floor(c.pct);}),rem=100-fl.reduce(function(a,b){return a+b;},0);
+  out.map(function(c,i){return [i,c.pct-fl[i]];}).sort(function(a,b){return b[1]-a[1];}).slice(0,rem).forEach(function(x){fl[x[0]]++;});
+  out.forEach(function(c,i){c.pct=fl[i];});
+  return out.filter(function(c){return c.pct>0;}).sort(function(a,b){return b.pct-a.pct;});
+}
+
+// --- When to plant, from the site's own monthly temperatures ---
+function timing(cl,plan){
+  var lows=cl.monthlyTminF,ff=null,lf=-1,warm=null,i;
+  for(i=7;i<12;i++){if(lows[i]!=null&&lows[i]<=34){ff=i;break;}}
+  for(i=0;i<6;i++){if(lows[i]!=null&&lows[i]<=34)lf=i;}
+  for(i=2;i<8;i++){if(lows[i]!=null&&lows[i]>=55){warm=i;break;}}
+  var wp=0;plan.forEach(function(c){if(c.plant.gddLo>=3000)wp+=c.pct;});
+  var out=[];
+  if(100-wp>=25){
+    out.push({h:'Best: late summer to early fall',w:ff===null?'October–November (your mild season)':MONTHS[(ff+9)%12]+'–'+MONTHS[(ff+10)%12],n:'Warm soil, cooler air and fall rain help seedlings establish before winter, with fewer weeds.'});
+    if(lf>=0)out.push({h:'Second choice: spring',w:MONTHS[lf]+'–'+MONTHS[Math.min(11,lf+1)],n:'As soon as the soil can be worked. Seedlings face summer heat sooner, so watch watering.'});
+  }
+  if(wp>=25&&warm!==null)out.push({h:'Warm-season plants',w:MONTHS[warm]+'–'+MONTHS[Math.min(11,warm+1)],n:'When nights stay above about 55°F. Seed too early and it sits or rots.'});
+  return out;
+}
+
+// --- Money, time and water ---
+var LAST=null;
+function calc(){
+  var L=LAST,A=L.area,k=A/1000,G=function(i,d){var e=$(i);return e&&e.value!==''?+e.value:d;},pr=G('a_rate',20),mpk=G('a_min',6),wp=G('a_water',5),fp=G('a_fert',8);
+  var planMows=Math.round(L.plan.reduce(function(s,c){return s+c.pct/100*mows(c.plant);},0));
+  var perMow=k*mpk/60*pr,mowSave=(L.curMow-planMows)*perMow;
+  var need=L.plan.reduce(function(s,c){return s+c.pct/100*c.plant.rainLo;},0);
+  var rain=L.climate.summerPrecipIn,suppMix=Math.max(0,need-rain),suppBase=L.water?Math.max(0,13-rain):0;
+  var gal=(suppBase-suppMix)*623*k,galCost=gal/1000*wp;
+  var fertSave=L.curFert*fp*k;
+  var RATE={Grass:[4,6],Flower:[0.25,60],Crop:[0.5,30]};
+  var seed=k*L.plan.reduce(function(s,c){var r=RATE[c.plant.cat];return s+c.pct/100*r[0]*r[1];},0);
+  var yr=mowSave+galCost+fertSave;
+  return {planMows:planMows,hoursNow:L.curMow*k*mpk/60,hoursPlan:planMows*k*mpk/60,mowSave:mowSave,suppMix:suppMix,suppBase:suppBase,gal:gal,galCost:galCost,fertSave:fertSave,seed:seed,yr:yr,pay:yr>0?seed/yr:null};
+}
+function paint(){
+  var c=calc(),L=LAST;
+  var water=L.water?(c.gal>0?'Saves ~'+Math.round(c.gal).toLocaleString()+' gal/yr':'No extra water needed'):(c.suppMix>0.5?'May need ~'+Math.round(c.suppMix*623*L.area/1000).toLocaleString()+' gal in dry summers':'No watering expected');
+  $('stats').innerHTML='<div class="stat"><b>'+c.planMows+'×</b><span>mowings per year (you: '+L.curMow+'×)</span></div>'
+   +'<div class="stat"><b>'+Math.max(0,Math.round(c.hoursNow-c.hoursPlan))+' hrs</b><span>mowing time saved per year</span></div>'
+   +'<div class="stat"><b style="font-size:18px;padding:4px 0">'+water+'</b><span>summer water vs. a standard lawn</span></div>'
+   +'<div class="stat"><b>'+(c.yr>0?usd(c.yr):'$0')+'</b><span>estimated yearly savings · seed ≈ '+usd(c.seed)+(c.pay?' (pays back in ~'+(c.pay<1?'under 1 year':c.pay.toFixed(1)+' yrs')+')':'')+'</span></div>';
+  $('nums').innerHTML='<table><tr><th></th><th>Today</th><th>This plan</th></tr>'
+   +'<tr><td>Mowings per year</td><td>'+L.curMow+'</td><td>'+c.planMows+'</td></tr>'
+   +'<tr><td>Mowing hours per year</td><td>'+c.hoursNow.toFixed(1)+'</td><td>'+c.hoursPlan.toFixed(1)+'</td></tr>'
+   +'<tr><td>Mowing cost saved</td><td></td><td>'+usd(c.mowSave)+'</td></tr>'
+   +'<tr><td>Extra summer water needed (inches)</td><td>'+c.suppBase.toFixed(1)+'</td><td>'+c.suppMix.toFixed(1)+'</td></tr>'
+   +'<tr><td>Water cost saved</td><td></td><td>'+usd(c.galCost)+'</td></tr>'
+   +'<tr><td>Fertilizer cost saved (plan uses none)</td><td></td><td>'+usd(c.fertSave)+'</td></tr>'
+   +'<tr><td><b>Total saved per year</b></td><td></td><td><b>'+usd(c.yr)+'</b></td></tr>'
+   +'<tr><td>One-time seed cost (rough)</td><td></td><td>'+usd(c.seed)+'</td></tr></table>';
+}
+
+function lookText(plan,look){
+  var g=0,f=0,cr=0,fl=[],cl=false;
+  plan.forEach(function(c){if(c.plant.cat==='Grass')g+=c.pct;else if(c.plant.cat==='Flower'){f+=c.pct;fl.push(c.plant);}else{cr+=c.pct;if(isClover(c.plant))cl=true;}});
+  var t=[];
+  t.push(g>=50?'<b>Mostly fine-textured grass</b> forms an even green base ('+g+'% of the seed).':'<b>A mixed, meadow-like carpet</b> where grass is only part of the picture ('+g+'%).');
+  if(cl)t.push('<b>Clover</b> is mixed through the grass. It stays green in dry spells and feeds the soil, so the lawn looks slightly softer and less uniform than pure grass.');
+  if(fl.length)t.push('<b>Flowers you can expect:</b> '+fl.map(function(p){return esc(p.name)+' ('+esc(p.type.toLowerCase())+')';}).join('; ')+'.');
+  t.push('<b>Height:</b> mown at 3–4 inches it reads as a classic lawn. Mown less often it looks softer and flowers more.');
+  t.push('<b>Year one</b> is the establishing year: expect some bare or weedy patches. It usually fills in over the second and third seasons.');
+  return '<ul>'+t.map(function(x){return '<li>'+x+'</li>';}).join('')+'</ul>';
+}
+
+function subChips(s){var L={rain:'rain',gdd:'warmth',ph:'pH',cec:'soil CEC',nitrogen:'nitrogen',drainage:'soil texture',slope:'slope',shade:'shade',traffic:'traffic',mowing:'mowing'};
+  return '<div class="chips">'+Object.keys(s).map(function(k){var c=s[k]>=70?'#2d7a4f':s[k]>=45?'#b4701a':'#b3261e';return '<span style="color:'+c+'">'+L[k]+' '+s[k]+'</span>';}).join('')+'</div>';}
+
+function render(){
+  var L=LAST,P=L.plan,cl=L.climate,CC={Grass:'#2d7a4f',Flower:'#c2557f',Crop:'#c9892b'};
+  var bar='<div class="bar2">'+P.map(function(c){return '<div style="width:'+c.pct+'%;background:'+CC[c.plant.cat]+'" title="'+esc(c.plant.name)+'"></div>';}).join('')+'</div>';
+  var list=P.map(function(c){return '<div class="plant"><div class="pct">'+c.pct+'%</div><div style="flex:1"><b>'+esc(c.plant.name)+'</b><span class="tag '+c.plant.cat+'">'+c.plant.cat+'</span>'
+    +'<div class="sm">'+esc(c.plant.type)+'</div>'
+    +'<details style="border:0;margin:4px 0 0"><summary style="padding:2px 0;font-size:13px;font-weight:600;color:var(--g)">Why this plant</summary><div class="sm" style="padding:4px 0 0">'
+    +(c.roles.length?'Also strong for: '+c.roles.slice(0,4).join(', ')+'.<br>':'')+'About '+mows(c.plant)+' mowings/yr (estimate). Fit score '+c.si+'/100 for your site. Factor scores:'+subChips(c.subs)+'</div></details></div></div>';}).join('');
+  var tm=timing(cl,P).map(function(t){return '<div class="plant"><div style="flex:1"><b>'+t.h+'</b>: <span class="good">'+t.w+'</span><div class="sm">'+t.n+'</div></div></div>';}).join('');
+  $('out').innerHTML='<div class="card"><h2>Your plan for '+esc(L.loc)+'</h2>'
+    +'<p class="lead" style="margin:0">'+(L.look==='natural'?'A natural, flowering mix':'A tidy, green mix')+' of '+P.length+' plants for about '+L.area.toLocaleString()+' sq ft.</p>'
+    +'<div class="stats" id="stats"></div>'+bar+'<div class="sm">Green = grasses · pink = flowers · gold = clovers, herbs and groundcovers</div></div>'
+    +'<details open><summary>What to plant</summary><div class="body">'+list+'<p class="sm">Seed share by weight of the seed mix. Annuals are left out so the lawn lasts. Check your state’s invasive-species list before buying.</p></div></details>'
+    +'<details><summary>When to plant</summary><div class="body">'+tm+'<div class="plant"><div style="flex:1"><b>How</b><div class="sm">Mow short, rake bare patches, scatter seed, rake lightly and press it in. Keep the soil surface damp for 2–3 weeks, then taper off.</div></div></div></div></details>'
+    +'<details><summary>What it will look like</summary><div class="body">'+lookText(P,L.look)+'</div></details>'
+    +'<details><summary>Year-one care</summary><div class="body"><ul><li><b>Weeks 0–3:</b> light watering to keep the seedbed damp.</li><li><b>Weeks 3–8:</b> water less often but deeper. No fertilizer.</li><li><b>First mow:</b> when it reaches about 4 inches, set the mower to 3–4 inches.</li><li><b>Later:</b> mow when it gets shaggy. This plan assumes about '+calc().planMows+' mowings a year. Overseed thin spots in the same planting window.</li></ul></div></details>'
+    +'<details><summary>The numbers and assumptions</summary><div class="body"><div id="nums"></div>'
+    +'<p class="sm" style="margin-top:12px">These are planning estimates. Change any assumption:</p><div class="grid2">'
+    +'<label>Your time per hour ($)<input id="a_rate" type="number" value="20" oninput="paint()"></label>'
+    +'<label>Mowing minutes per 1,000 sq ft<input id="a_min" type="number" value="6" oninput="paint()"></label>'
+    +'<label>Water price per 1,000 gal ($)<input id="a_water" type="number" value="5" oninput="paint()"></label>'
+    +'<label>Fertilizer per application per 1,000 sq ft ($)<input id="a_fert" type="number" value="8" oninput="paint()"></label></div>'
+    +'<p class="sm" style="margin-top:12px">Method: mowings are estimated per species by growth habit. Water compares a standard lawn (about 1 inch a week in summer) with the mix’s own summer water need, minus your rainfall. Seed cost uses rough category prices. None of this has been measured in the field.</p></div></details>'
+    +'<details><summary>Your site data</summary><div class="body"><table>'
+    +'<tr><td>Summer rain (Jun–Aug)</td><td>'+cl.summerPrecipIn.toFixed(1)+' in</td></tr><tr><td>Growing degree days (base 50°F)</td><td>'+cl.gdd+'</td></tr>'
+    +'<tr><td>Hottest / coldest month</td><td>'+Math.round(cl.hottestMonthF)+'°F highs / '+Math.round(cl.coldestMonthF)+'°F lows</td></tr>'
+    +'<tr><td>Soil pH / nitrogen</td><td>'+(L.soil?L.soil.ph.toFixed(1)+' / '+(L.soil.nitrogen!=null?L.soil.nitrogen.toFixed(1)+' g/kg':'n/a'):'unavailable')+'</td></tr>'
+    +'<tr><td>Clay</td><td>'+(L.soil?L.soil.clay.toFixed(0)+'%':'unavailable')+'</td></tr><tr><td>Slope</td><td>'+(L.slope?L.slope.slopePct.toFixed(1)+'%':'unavailable')+'</td></tr></table>'
+    +(L.soil?'':'<div class="note">Soil data did not load (the SoilGrids service may be down), so soil factors used a neutral score. The plan is less precise.</div>')+'</div></details>'
+    +'<div class="note"><b>Early prototype.</b> Climate fit has been checked against a small public lawn survey (see “Proof it works”), but low-input performance is not yet validated, and species ranges are estimates. Check with your local extension office.</div>';
+  paint();
+}
+
+async function makePlan(){
+  var addr=$('addr').value.trim();if(!addr){$('stat').textContent='Enter an address.';return;}
+  var btn=$('go');btn.disabled=true;$('stat').textContent='Finding your site…';$('out').innerHTML='';
+  try{
+    var geo=await geocode(addr);if(!geo)throw new Error('Address not found.');
+    $('stat').textContent='Reading climate, soil and slope…';
+    var R=await Promise.all([fetchClimate(geo.lat,geo.lon),fetchSoil(geo.lat,geo.lon),fetchSlope(geo.lat,geo.lon)]);
+    var cl=R[0],soil=R[1],slope=R[2];if(!cl)throw new Error('Climate data unavailable.');
+    var willing=+$('willing').value,look=$('look').value;
+    var site={rain:cl.summerPrecipIn,gdd:cl.gdd,ph:soil?soil.ph:null,cec:soil?soil.cec:null,nitrogen:soil?soil.nitrogen:null,clayPct:soil?soil.clay:null,slopePct:slope?slope.slopePct:null,shadePct:+$('sun').value,trafficPct:+$('trf').value,mowPct:Math.min(100,willing/52*100)};
+    var ranked=PLANTS.map(function(p){var s=siScore(site,p);return {plant:p,si:s.total,subs:s.subs};}).sort(function(a,b){return b.si-a.si;});
+    var plan=buildPlan(ranked,makeMix(ranked,cl),look,willing,site.shadePct);
+    LAST={loc:geo.name,area:Math.max(100,+$('area').value||5000),climate:cl,soil:soil,slope:slope,plan:plan,look:look,curMow:+$('curMow').value||0,water:$('curWater').value==='yes',curFert:+$('curFert').value||0};
+    render();$('stat').textContent='';
+  }catch(e){console.log(e.stack);$("stat").textContent=e.message;}
+  btn.disabled=false;
+}
+$('go').onclick=makePlan;$('addr').addEventListener('keydown',function(e){if(e.key==='Enter')makePlan();});
+
+/* ───────── Nav ───────── */
+function showView(v){
+  document.querySelectorAll('.view').forEach(function(s){s.classList.toggle('on',s.id==='v-'+v);});
+  document.querySelectorAll('nav button').forEach(function(b){b.classList.toggle('on',b.getAttribute('data-v')===v);});
+  window.scrollTo(0,0);
+}
+document.querySelectorAll('nav button').forEach(function(b){b.onclick=function(){showView(b.getAttribute('data-v'));};});
+
+/* ───────── Proof data ───────── */
+var CITY_NAME={BAL:'Baltimore',BOS:'Boston',LA:'Los Angeles',MIA:'Miami',MSP:'Minneapolis–St. Paul',PHX:'Phoenix',SLC:'Salt Lake City'};
+var CITY_CLIM={BAL:[11.0,3900],BOS:[10.0,3100],LA:[0.1,5800],MIA:[24.0,9300],MSP:[12.5,2800],PHX:[2.0,7800],SLC:[2.3,3700]};
+var OBS={
+ 'Kentucky Bluegrass':{kind:'pct',tol:10,v:{SLC:100,BOS:97,BAL:96,MSP:95,LA:10,MIA:0}},
+ 'Perennial Ryegrass':{kind:'pct',tol:10,v:{BOS:90,SLC:50,PHX:24,MIA:0}},
+ 'Bermudagrass':{kind:'yes',tol:0.5,v:{BAL:1,BOS:1,LA:1,MIA:1,PHX:1,SLC:1,MSP:0}}
 };
-var VAR_RANGE_KEYS = { rain: ['rainLo', 'rainHi'], gdd: ['gddLo', 'gddHi'], ph: ['phLo', 'phHi'], cec: ['cecLo', 'cecHi'], nitrogen: ['nLo', 'nHi'] };
-var TOL_KEYS = { shade: 'shadeTol', traffic: 'trafficTol', drainage: 'drainageTol', slope: 'slopeTol', mowing: 'mowTol' };
-function scoreColor(s) { return s >= 70 ? '#2d7a4f' : s >= 45 ? '#c25a00' : '#b91c1c'; }
-
-function buildDetailRows(subs, siteVals, plant) {
-  return Object.keys(subs).map(function (k) {
-    var meta = VAR_META[k];
-    var siteVal = siteVals[k];
-    var siteStr = siteVal != null ? meta.fmt(siteVal) + meta.unit : 'no data';
-    var rangeStr = TOL_KEYS[k]
-      ? 'tolerance ' + plant[TOL_KEYS[k]] + '/10'
-      : (plant[VAR_RANGE_KEYS[k][0]] + '–' + plant[VAR_RANGE_KEYS[k][1]] + meta.unit + ' ideal');
-    var s = subs[k];
-    return '<div class="detail-row">'
-      + '<span class="detail-label">' + meta.label + '<span class="detail-val">site: ' + siteStr + ' · ' + rangeStr + '</span></span>'
-      + '<span class="detail-bar-wrap"><span class="detail-bar" style="width:' + s + '%;background:' + scoreColor(s) + '"></span></span>'
-      + '<span class="detail-score" style="color:' + scoreColor(s) + '">' + s + '</span>'
-      + '</div>';
-  }).join('');
-}
-
-var TAG_CLASS = { Grass: 'tag-grass', Flower: 'tag-flower', Crop: 'tag-crop' };
-var LABEL_MAP = { rain: 'rain', gdd: 'temperature', ph: 'pH', cec: 'CEC', nitrogen: 'nitrogen', drainage: 'soil texture', slope: 'slope', shade: 'shade', traffic: 'traffic', mowing: 'mowing' };
-
-function cardHtml(r, cardId, siteVals, opts) {
-  opts = opts || {};
-  var detailRows = buildDetailRows(r.subs, siteVals, r.plant);
-  var midHtml;
-  if (opts.roles) {
-    midHtml = '<div class="roles">' + opts.roles.map(function (x) { return '<span class="role-badge">' + x + '</span>'; }).join('') + '</div>';
-  } else {
-    var subs = r.subs;
-    var lowest = Object.keys(subs).sort(function (a, b) { return subs[a] - subs[b]; }).slice(0, 2);
-    var why = lowest.map(function (k) { return LABEL_MAP[k] + ' (' + subs[k] + ')'; }).join(', ');
-    midHtml = '<div class="why">Limiting factors: ' + why + '</div>';
-  }
-  return '<div class="card' + (opts.rank1 ? ' rank1' : '') + '" onclick="toggleDetail(event, \'' + cardId + '\')">'
-    + '<span class="score">' + r.si + '</span>'
-    + '<div><span class="name">' + (opts.prefix || '') + r.plant.name + '</span>'
-    + '<span class="tag ' + TAG_CLASS[r.plant.cat] + '">' + r.plant.cat + '</span></div>'
-    + '<div class="sub">' + r.plant.type + '</div>'
-    + midHtml
-    + '<div class="expand-hint">Click for full score breakdown ▾</div>'
-    + '<div class="detail" id="' + cardId + '">' + detailRows + '</div>'
-    + '</div>';
-}
-
-function toggleDetail(evt, id) {
-  evt.stopPropagation();
-  var el = document.getElementById(id);
-  if (el) el.classList.toggle('open');
-}
-
-function chip(label, value) { return '<span class="stat-chip"><b>' + label + ':</b> ' + value + '</span>'; }
-function statRow(label, chips) {
-  return '<div class="stat-row"><div class="stat-row-label">' + label + '</div>' + chips.join('') + '</div>';
-}
-
-// ── Main ──────────────────────────────────────────────────────────
-async function run() {
-  var addr = document.getElementById('address').value.trim();
-  var shadePct = Math.max(0, Math.min(100, parseInt(document.getElementById('shade').value) || 0));
-  var trafficPct = Math.max(0, Math.min(100, parseInt(document.getElementById('traffic').value) || 0));
-  var mowFreq = Math.max(0, Math.min(52, parseInt(document.getElementById('mowFreq').value) || 0));
-  var fertFreq = Math.max(0, Math.min(12, parseInt(document.getElementById('fertFreq').value) || 0));
-  var btn = document.getElementById('btn');
-  var status = document.getElementById('status');
-  var out = document.getElementById('out');
-  var progressWrap = document.getElementById('progress-wrap');
-
-  out.style.display = 'none';
-  status.textContent = '';
-  document.getElementById('data-notice').style.display = 'none';
-  document.getElementById('data-notice').innerHTML = '';
-  progress = 0;
-  progressWrap.style.display = 'block';
-  setProgress(0, 'Starting');
-
-  if (!addr) { status.textContent = 'Enter an address.'; progressWrap.style.display = 'none'; return; }
-
-  btn.disabled = true; btn.textContent = 'Checking…';
-
-  try {
-    setProgress(10, 'Geocoding address');
-    var geo = await geocode(addr);
-    if (!geo) throw new Error('Address not found.');
-    lastGeo = geo;
-    setProgress(20, 'Address located');
-
-    setProgress(25, 'Fetching climate, soil, and slope data');
-    var results = await Promise.all([
-      fetchClimate(geo.lat, geo.lon).then(function (r) { setProgress(55, 'Climate data received'); return r; }),
-      fetchSoil(geo.lat, geo.lon).then(function (r) { setProgress(78, 'Soil data received'); return r; }),
-      fetchSlope(geo.lat, geo.lon).then(function (r) { setProgress(90, 'Slope data received'); return r; })
-    ]);
-    var climate = results[0], soil = results[1], slopeData = results[2];
-    if (!climate) throw new Error('Climate data unavailable.');
-
-    var noticeLines = [];
-    if (!soil) noticeLines.push("Soil pH, CEC, nitrogen, and texture data are unavailable right now — ISRIC's SoilGrids service is currently down on their end, not a problem with this tool.");
-    if (!slopeData) noticeLines.push('Slope data is unavailable right now — the elevation service did not respond.');
-    if (noticeLines.length) {
-      var notice = document.getElementById('data-notice');
-      notice.innerHTML = noticeLines.join('<br>') + ' Rankings below use a neutral placeholder for any missing factors.';
-      notice.style.display = 'block';
-    }
-
-    setProgress(94, 'Scoring ' + PLANTS.length + ' species');
-    var baseNitrogen = soil ? soil.nitrogen : null;
-    // Fertilizer is a management input, not a soil measurement: it shifts
-    // the EFFECTIVE nitrogen available to plants on top of whatever the
-    // baseline soil chemistry is. ~0.4 g/kg per application/year is a
-    // modest, plausible bump relative to species' nLo-nHi ranges (roughly
-    // 0.8-6 g/kg) -- enough to matter, not enough to swamp real soil data.
-    var effectiveNitrogen = (baseNitrogen != null || fertFreq > 0)
-      ? Math.min(8, (baseNitrogen != null ? baseNitrogen : 1.5) + fertFreq * 0.4)
-      : null;
-    var mowPct = Math.min(100, (mowFreq / 52) * 100);
-    var site = {
-      rain: climate.summerPrecipIn,
-      gdd: climate.gdd,
-      ph: soil ? soil.ph : null,
-      cec: soil ? soil.cec : null,
-      nitrogen: effectiveNitrogen,
-      clayPct: soil ? soil.clay : null,
-      slopePct: slopeData ? slopeData.slopePct : null,
-      shadePct: shadePct,
-      trafficPct: trafficPct,
-      mowPct: mowPct
-    };
-    var siteVals = {
-      rain: site.rain, gdd: site.gdd, ph: site.ph, cec: site.cec, nitrogen: site.nitrogen,
-      drainage: site.clayPct, slope: site.slopePct, shade: shadePct, traffic: trafficPct, mowing: mowFreq
-    };
-
-    var ranked = PLANTS.map(function (p) {
-      var s = siScore(site, p);
-      return { plant: p, si: s.total, subs: s.subs };
-    }).sort(function (a, b) { return b.si - a.si; });
-
-    // ── Resilience mix: 2 specialist picks per stress condition ──
-    var driestEq = climate.driestMonthIn * 3;
-    var wettestEq = climate.wettestMonthIn * 3;
-    var pool = ranked.filter(function (r) { return r.si >= 40; });
-    if (pool.length < 2) pool = ranked;
-    function pick(cmp) { return pool.slice().sort(cmp).slice(0, 2); }
-
-    var poles = [
-      { label: 'Dry spells',            picks: pick(function (a, b) { return rangeScore(driestEq, b.plant.rainLo, b.plant.rainHi, 2) - rangeScore(driestEq, a.plant.rainLo, a.plant.rainHi, 2); }) },
-      { label: 'Heavy rain',            picks: pick(function (a, b) { return rangeScore(wettestEq, b.plant.rainLo, b.plant.rainHi, 2) - rangeScore(wettestEq, a.plant.rainLo, a.plant.rainHi, 2); }) },
-      { label: 'Heat waves',            picks: pick(function (a, b) { return b.plant.gddHi - a.plant.gddHi; }) },
-      { label: 'Cold snaps',            picks: pick(function (a, b) { return a.plant.gddLo - b.plant.gddLo; }) },
-      { label: 'Acidic soil pockets',   picks: pick(function (a, b) { return a.plant.phLo - b.plant.phLo; }) },
-      { label: 'Alkaline soil pockets', picks: pick(function (a, b) { return b.plant.phHi - a.plant.phHi; }) },
-      { label: 'High-CEC pockets',      picks: pick(function (a, b) { return b.plant.cecHi - a.plant.cecHi; }) },
-      { label: 'Low-CEC pockets',       picks: pick(function (a, b) { return a.plant.cecLo - b.plant.cecLo; }) },
-      { label: 'Nitrogen-rich pockets', picks: pick(function (a, b) { return b.plant.nHi - a.plant.nHi; }) },
-      { label: 'Nitrogen-poor pockets', picks: pick(function (a, b) { return a.plant.nLo - b.plant.nLo; }) },
-      { label: 'Heavy/compacted soil',  picks: pick(function (a, b) { return b.plant.drainageTol - a.plant.drainageTol; }) },
-      { label: 'Sandy/fast-draining soil', picks: pick(function (a, b) { return a.plant.drainageTol - b.plant.drainageTol; }) },
-      { label: 'Steep slopes',          picks: pick(function (a, b) { return b.plant.slopeTol - a.plant.slopeTol; }) },
-      { label: 'Flat, easy-mow areas',  picks: pick(function (a, b) { return a.plant.slopeTol - b.plant.slopeTol; }) },
-      { label: 'High-traffic areas',    picks: pick(function (a, b) { return b.plant.trafficTol - a.plant.trafficTol; }) },
-      { label: 'Low-traffic accents',   picks: pick(function (a, b) { return a.plant.trafficTol - b.plant.trafficTol; }) },
-      { label: 'Shaded zones',          picks: pick(function (a, b) { return b.plant.shadeTol - a.plant.shadeTol; }) },
-      { label: 'Full-sun zones',        picks: pick(function (a, b) { return a.plant.shadeTol - b.plant.shadeTol; }) },
-      { label: 'Frequent mowing',       picks: pick(function (a, b) { return b.plant.mowTol - a.plant.mowTol; }) },
-      { label: 'Low-mow / no-mow',      picks: pick(function (a, b) { return a.plant.mowTol - b.plant.mowTol; }) },
-    ];
-
-    var mixMap = {};
-    poles.forEach(function (pole) {
-      pole.picks.forEach(function (r) {
-        if (!mixMap[r.plant.name]) mixMap[r.plant.name] = { plant: r.plant, si: r.si, subs: r.subs, roles: [] };
-        mixMap[r.plant.name].roles.push(pole.label);
-      });
+var FACT=['rain','gdd','ph','cec','nitrogen','drainage','slope','shade','traffic','mowing'];
+function proofSubs(){
+  var out={};
+  Object.keys(CITY_CLIM).forEach(function(c){
+    var site={rain:CITY_CLIM[c][0],gdd:CITY_CLIM[c][1],ph:null,cec:null,nitrogen:null,clayPct:null,slopePct:null,shadePct:0,trafficPct:20,mowPct:Math.min(100,25/52*100)};
+    out[c]={};
+    Object.keys(OBS).forEach(function(sp){
+      var p=PLANTS.filter(function(x){return x.name===sp;})[0];
+      out[c][sp]=p?siScore(site,p):null;
     });
-    var mixList = Object.keys(mixMap).map(function (k) { return mixMap[k]; })
-      .sort(function (a, b) { return (b.roles.length - a.roles.length) || (b.si - a.si); });
-
-    setProgress(100, 'Done');
-
-    document.getElementById('loc-name').textContent = geo.name;
-    document.getElementById('stat-grid').innerHTML =
-      statRow('Climate', [
-        chip('GDD50 (annual)', site.gdd),
-        chip('Rain (typical/driest/wettest mo.)', site.rain.toFixed(1) + '" / ' + climate.driestMonthIn.toFixed(1) + '" / ' + climate.wettestMonthIn.toFixed(1) + '"'),
-        chip('Temp (hottest/coldest mo.)', Math.round(climate.hottestMonthF) + '°F / ' + Math.round(climate.coldestMonthF) + '°F')
-      ])
-      + statRow('Soil chemical', [
-        chip('pH', site.ph != null ? site.ph.toFixed(1) : 'no data'),
-        chip('CEC', site.cec != null ? site.cec.toFixed(1) + ' cmol/kg' : 'no data'),
-        chip('Nitrogen', site.nitrogen != null ? site.nitrogen.toFixed(1) + ' g/kg' : 'no data')
-      ])
-      + statRow('Management (your inputs)', [
-        chip('Mowing', mowFreq + '×/yr'),
-        chip('Fertilizer', fertFreq + '×/yr'),
-        chip('Effective nitrogen', effectiveNitrogen != null ? effectiveNitrogen.toFixed(1) + ' g/kg (soil + fertilizer)' : 'no data')
-      ])
-      + statRow('Soil physical', [
-        chip('Texture', soil ? soil.clay.toFixed(0) + '% clay / ' + soil.sand.toFixed(0) + '% sand / ' + soil.silt.toFixed(0) + '% silt' : 'no data'),
-        chip('Bulk density', soil && soil.bdod != null ? soil.bdod.toFixed(2) + ' kg/dm³' : 'no data'),
-        chip('Organic carbon', soil && soil.soc != null ? soil.soc.toFixed(1) + ' g/kg' : 'no data'),
-        chip('Slope', slopeData ? slopeData.slopePct.toFixed(1) + '%' : 'no data'),
-        chip('Shade', shadePct + '%'),
-        chip('Traffic', trafficPct + '%')
-      ])
-      + (soil && soil.offsetM > 0 ? '<div class="stat-row-label">Nearest soil data ~' + Math.round(soil.offsetM) + 'm from geocoded point</div>' : '');
-
-    document.getElementById('mix-sub').textContent =
-      'Top ' + Math.min(6, mixList.length) + ' picks, chosen to cover the widest range of conditions your site actually sees — click any card for the full score breakdown.';
-    document.getElementById('mix-cards').innerHTML = mixList.slice(0, 6).map(function (r, i) {
-      return cardHtml(r, 'mix-' + i, siteVals, { roles: r.roles.slice(0, 3) });
-    }).join('');
-
-    document.getElementById('full-mix-cards').innerHTML = mixList.map(function (r, i) {
-      return cardHtml(r, 'fullmix-' + i, siteVals, { roles: r.roles });
-    }).join('');
-
-    document.getElementById('full-summary').textContent = 'Full ranking — all ' + PLANTS.length + ' species';
-    document.getElementById('full-cards').innerHTML = ranked.map(function (r, i) {
-      return cardHtml(r, 'full-' + i, siteVals, { rank1: i === 0, prefix: '#' + (i + 1) + ' ' });
-    }).join('');
-
-    out.style.display = 'block';
-  } catch (e) {
-    status.textContent = e.message;
+  });
+  return out;
+}
+function wsi(s,w){var n=0,d=0;FACT.forEach(function(f){n+=w[f]*s.subs[f];d+=w[f];});return n/d;}
+function concord(sp,S,w){
+  var o=OBS[sp],cs=Object.keys(o.v),num=0,den=0;
+  for(var i=0;i<cs.length;i++)for(var j=i+1;j<cs.length;j++){
+    var a=cs[i],b=cs[j];if(Math.abs(o.v[a]-o.v[b])<o.tol)continue;
+    var hi=o.v[a]>o.v[b]?a:b,lo=hi===a?b:a,x=wsi(S[hi][sp],w),y=wsi(S[lo][sp],w);
+    den++;num+=x>y?1:x===y?.5:0;
   }
-  btn.disabled = false; btn.textContent = 'Check';
+  return den?num/den:null;
+}
+function accOf(S,w){var v=Object.keys(OBS).map(function(sp){return concord(sp,S,w);});return v.reduce(function(a,b){return a+b;},0)/v.length;}
+function eqW(){var w={};FACT.forEach(function(f){w[f]=1;});return w;}
+
+/* ───────── Proof page ───────── */
+function renderProof(){
+  var S=proofSubs(),w=eqW(),acc=accOf(S,w),cities=Object.keys(CITY_CLIM).sort();
+  var per=Object.keys(OBS).map(function(sp){return '<tr><td>'+esc(sp)+'</td><td>'+Object.keys(OBS[sp].v).length+' cities</td><td><b>'+concord(sp,S,w).toFixed(2)+'</b></td></tr>';}).join('');
+  var rows='';
+  Object.keys(OBS).forEach(function(sp){
+    rows+='<tr class="grp"><td colspan="4">'+esc(sp)+'</td></tr>';
+    cities.forEach(function(c){
+      var o=OBS[sp].v[c];if(o===undefined)return;
+      var pred=S[c][sp].total;
+      var ot=OBS[sp].kind==='pct'?o+'% of lawns':(o?'present':'absent');
+      rows+='<tr><td>'+esc(CITY_NAME[c])+'</td><td>'+ot+'</td><td>'+Math.round(pred)+'</td><td><div style="height:8px;background:#e8f3ec;border-radius:9px"><div style="height:8px;width:'+Math.round(pred)+'%;background:#2d7a4f;border-radius:9px"></div></div></td></tr>';
+    });
+  });
+  $('v-proof').innerHTML='<h1>Proof it works</h1><p class="lead">We checked the tool against real lawn surveys: does it give a higher score where a grass really is common?</p>'
+  +'<div class="card"><div class="big">'+Math.round(acc*100)+'%</div><p style="margin:6px 0 0"><b>Accuracy score '+acc.toFixed(2)+'.</b> Pick any two cities where a grass is clearly more common in one. The tool scores that city higher '+Math.round(acc*100)+'% of the time. Guessing gives 50%. A shuffle test (20,000 random tries) says this is unlikely to be luck (p = 0.007).</p></div>'
+  +'<details open><summary>Score by grass</summary><div class="body"><table><tr><th>Grass</th><th>Compared</th><th>Accuracy</th></tr>'+per+'</table></div></details>'
+  +'<details><summary>The data and our predictions</summary><div class="body"><p class="sm">Left: what surveys found. Right: what the tool predicted for that city (0–100 suitability, no soil data, full sun, light traffic). The tool runs live in your browser to make these numbers.</p><table><tr><th>City</th><th>Observed</th><th>Predicted</th><th style="width:30%"></th></tr>'+rows+'</table></div></details>'
+  +'<details><summary>Honest limits</summary><div class="body"><ul><li>Small test: 3 grasses, 7 cities. It can show the climate logic works, not that every plant is right.</li><li>City climate numbers are approximate averages typed in by hand.</li><li>Surveyed lawns are mostly irrigated and fertilized. The tool predicts what grows with low input. These are different questions.</li><li>In a Minnesota low-input trial, the tool ranked Kentucky bluegrass and ryegrass above fine fescues, the opposite of the trial. It has no way yet to score how much care a grass needs.</li><li>Flowers, clovers and herbs have no survey data, so they are unvalidated. Their ranges are our estimates.</li><li>Mowing, water and cost numbers in your plan are planning estimates, not measurements.</li></ul></div></details>'
+  +'<details><summary>References</summary><div class="body"><ul class="sm"><li>Wheeler et al. 2017. Lawn plant composition across US metropolitan areas.</li><li>Trammell et al. 2019. Ecological Applications 29(4):e01884.</li><li>Hugie &amp; Watkins 2016. HortScience 51(10):1278–1286.</li></ul><p class="sm">Survey values were read from the published text, so they are approximate.</p></div></details>';
 }
 
-document.getElementById('address').addEventListener('keydown', function (e) { if (e.key === 'Enter') run(); });
-
-// ── Validation benchmark ──────────────────────────────────────────
-// Braun, Braun, Patton & Watkins (2016, HortScience 51:1278-1286) ran a
-// real field trial at UMN's St. Paul turfgrass research site comparing
-// species performance across mowing/fertility regimes. Their finding:
-// Hard Fescue, Colonial Bentgrass, and 'Barkoel' Prairie Junegrass held up
-// well REGARDLESS of input level; Kentucky Bluegrass and Perennial
-// Ryegrass needed high inputs to perform well. This function fetches real
-// data for that site and checks whether this tool's own scoring engine
-// reproduces that qualitative pattern.
-var STPAUL_LAT = 44.9887, STPAUL_LON = -93.1811; // UMN St. Paul campus / turfgrass research site
-
-async function runBenchmark() {
-  var btn = document.getElementById('bench-btn');
-  var statusEl = document.getElementById('bench-status');
-  var resultsEl = document.getElementById('bench-results');
-  btn.disabled = true; btn.textContent = 'Running…';
-  statusEl.textContent = 'Fetching live climate and soil data for St. Paul, MN…';
-  resultsEl.innerHTML = '';
-
-  try {
-    var results = await Promise.all([
-      fetchClimate(STPAUL_LAT, STPAUL_LON),
-      fetchSoil(STPAUL_LAT, STPAUL_LON),
-      fetchSlope(STPAUL_LAT, STPAUL_LON)
-    ]);
-    var climate = results[0], soil = results[1], slopeData = results[2];
-    if (!climate) throw new Error('Could not fetch climate data for the benchmark site.');
-    statusEl.textContent = 'Scoring under low-input and high-input management…';
-
-    var baseSite = {
-      rain: climate.summerPrecipIn, gdd: climate.gdd,
-      ph: soil ? soil.ph : null, cec: soil ? soil.cec : null,
-      clayPct: soil ? soil.clay : null, slopePct: slopeData ? slopeData.slopePct : null,
-      shadePct: 0, trafficPct: 20 // open research plots, light foot traffic during evaluation
-    };
-    var baseN = soil ? soil.nitrogen : null;
-
-    var lowInput = Object.assign({}, baseSite, {
-      mowPct: (6 / 52) * 100,
-      nitrogen: baseN != null ? baseN : 1.5
-    });
-    var highInput = Object.assign({}, baseSite, {
-      mowPct: 100,
-      nitrogen: Math.min(8, (baseN != null ? baseN : 1.5) + 4 * 0.4)
-    });
-
-    function siFor(name, site) {
-      var p = PLANTS.find(function (pl) { return pl.name === name; });
-      return p ? siScore(site, p).total : null;
-    }
-
-    var checks = [
-      { name: 'Hard Fescue', claim: 'stays consistently strong regardless of input level',
-        lo: siFor('Hard Fescue', lowInput), hi: siFor('Hard Fescue', highInput), type: 'robust' },
-      { name: 'Colonial Bentgrass', claim: 'stays consistently strong regardless of input level',
-        lo: siFor('Colonial Bentgrass', lowInput), hi: siFor('Colonial Bentgrass', highInput), type: 'robust' },
-      { name: 'Prairie Junegrass', claim: "stays consistently strong regardless of input level (published result is for the 'Barkoel' cultivar specifically)",
-        lo: siFor('Prairie Junegrass', lowInput), hi: siFor('Prairie Junegrass', highInput), type: 'robust' },
-      { name: 'Kentucky Bluegrass', claim: 'needs high inputs to score well — should drop under low-input',
-        lo: siFor('Kentucky Bluegrass', lowInput), hi: siFor('Kentucky Bluegrass', highInput), type: 'input-dependent' },
-      { name: 'Perennial Ryegrass', claim: 'needs high inputs to score well — should drop under low-input',
-        lo: siFor('Perennial Ryegrass', lowInput), hi: siFor('Perennial Ryegrass', highInput), type: 'input-dependent' },
-    ];
-
-    var html = '<div class="stat-chip" style="display:block;margin-bottom:10px">Site: St. Paul, MN &nbsp;·&nbsp; '
-      + 'Summer rain ' + baseSite.rain.toFixed(1) + '" &nbsp;·&nbsp; GDD50 ' + baseSite.gdd
-      + (baseSite.ph != null ? ' · pH ' + baseSite.ph.toFixed(1) : '')
-      + '</div>';
-
-    checks.forEach(function (c) {
-      if (c.lo == null || c.hi == null) {
-        html += '<div class="detail-row"><span class="detail-label">' + c.name + '</span><span style="color:#999;font-size:12px">not in current species list</span></div>';
-        return;
-      }
-      var gap = c.hi - c.lo;
-      var pass = c.type === 'robust' ? (c.lo >= 50 && c.hi >= 50) : (gap >= 10);
-      html += '<div class="detail-row">'
-        + '<span class="detail-label">' + (pass ? '✅' : '⚠️') + ' <b>' + c.name + '</b> — ' + c.claim + '</span>'
-        + '<span class="detail-val" style="white-space:nowrap">low-input SI ' + c.lo + ' → high-input SI ' + c.hi + '</span>'
-        + '</div>';
-    });
-
-    resultsEl.innerHTML = html;
-    statusEl.textContent = 'Done. ✅ = matches the published pattern · ⚠️ = doesn\'t (may indicate a plant range worth recalibrating).';
-  } catch (e) {
-    statusEl.textContent = 'Benchmark failed: ' + e.message;
+/* ───────── Tuning page ───────── */
+var TUNE_LAB={rain:'Summer rain',gdd:'Growing heat'};
+function renderTuning(){
+  var S=proofSubs();
+  $('v-tuning').innerHTML='<h1>How tuning works</h1><p class="lead">Tuning means adjusting how much each factor counts, to see if the tool matches real lawns better.</p>'
+  +'<div class="card"><h2>The idea</h2><p>Every plant gets 10 scores: rain, heat, soil pH, soil nutrients, drainage, slope, shade, traffic, mowing and more. The final score is their average, so each counts the same. Tuning asks: <b>would counting some factors more make the tool match the surveys better?</b></p></div>'
+  +'<details open><summary>What we tried</summary><div class="body"><table><tr><th>Test</th><th>What it does</th><th>Result</th></tr>'
+  +'<tr><td>Small steps</td><td>Nudge one weight by 0.02, keep it only if accuracy improves</td><td>No gain. Stayed at 0.91</td></tr>'
+  +'<tr><td>Full grid</td><td>Try 231 rain and heat weight mixes</td><td>Best was equal weights</td></tr>'
+  +'<tr><td>Leave one city out</td><td>Tune on 6 cities, test on the 7th</td><td>0.92 before and after tuning</td></tr>'
+  +'<tr><td>Climate wobble</td><td>500 runs with climate numbers off by up to ±15%</td><td>Average 0.92, best reweighting about 0.94</td></tr></table>'
+  +'<p style="margin-top:12px"><b>Decision: weights stay equal.</b> No reweighting beat equal weights in a way that held up on cities it had not seen. Changing weights on this little data would just memorize it.</p></div></details>'
+  +'<details><summary>Try it yourself</summary><div class="body"><p class="sm">Move the sliders. Rain and heat get the weight you choose; the other 8 factors share equally. Accuracy is recomputed live.</p>'
+  +'<label>Rain weight: <span id="wr">1.0</span><input id="sr" type="range" min="0" max="5" step="0.5" value="1"></label>'
+  +'<label>Heat weight: <span id="wg">1.0</span><input id="sg" type="range" min="0" max="5" step="0.5" value="1"></label>'
+  +'<p>Accuracy: <b class="big" style="font-size:34px" id="tacc"></b> <span class="sm" id="tnote"></span></p></div></details>'
+  +'<details><summary>What-ifs we did not adopt</summary><div class="body"><ul><li><b>Smoother scoring</b> (no steps) raised accuracy to 0.94. Promising, but tested on the same data, so not adopted yet.</li><li><b>An irrigation setting</b> gave 0.92. Real lawns are watered, so this may help later.</li></ul></div></details>'
+  +'<details><summary>Why we did not tune further</summary><div class="body"><p>With 3 grasses and 7 cities, tuning more would fit noise. The next step is more survey data, especially low-input sites and flowers and clovers, then tuning again.</p></div></details>';
+  function upd(){
+    var r=+$('sr').value,g=+$('sg').value,w=eqW();w.rain=r;w.gdd=g;
+    $('wr').textContent=r.toFixed(1);$('wg').textContent=g.toFixed(1);
+    var a=accOf(S,w);$('tacc').textContent=a.toFixed(2);
+    $('tnote').textContent=(r===1&&g===1)?'(equal weights, what the tool uses)':'';
   }
-  btn.disabled = false; btn.textContent = 'Run benchmark test';
+  $('sr').oninput=upd;$('sg').oninput=upd;upd();
 }
+renderProof();renderTuning();
 
-// ── Validation against user-supplied real composition data ──────────
-function findPlant(name) {
-  var n = name.trim().toLowerCase();
-  var exact = PLANTS.find(function (p) { return p.name.toLowerCase() === n; });
-  if (exact) return exact;
-  return PLANTS.find(function (p) { return p.name.toLowerCase().indexOf(n) >= 0 || n.indexOf(p.name.toLowerCase()) >= 0; }) || null;
-}
-
-function spearman(xs, ys) {
-  var n = xs.length;
-  function ranksOf(arr) {
-    var idx = arr.map(function (v, i) { return i; });
-    idx.sort(function (a, b) { return arr[b] - arr[a]; }); // descending value -> rank 1
-    var r = new Array(n);
-    idx.forEach(function (originalIdx, rank) { r[originalIdx] = rank + 1; });
-    return r;
-  }
-  var rx = ranksOf(xs), ry = ranksOf(ys);
-  var sumD2 = 0;
-  for (var i = 0; i < n; i++) { var d = rx[i] - ry[i]; sumD2 += d * d; }
-  return n > 1 ? 1 - (6 * sumD2) / (n * (n * n - 1)) : null;
-}
-
-async function runValidation() {
-  var addrInput = document.getElementById('val-address').value.trim();
-  var shadePct = Math.max(0, Math.min(100, parseInt(document.getElementById('val-shade').value) || 0));
-  var mowFreq = Math.max(0, Math.min(52, parseInt(document.getElementById('val-mow').value) || 0));
-  var fertFreq = Math.max(0, Math.min(12, parseInt(document.getElementById('val-fert').value) || 0));
-  var compositionText = document.getElementById('val-composition').value;
-  var btn = document.getElementById('val-btn');
-  var statusEl = document.getElementById('val-status');
-  var resultsEl = document.getElementById('val-results');
-  resultsEl.innerHTML = '';
-
-  var lines = compositionText.split('\n').map(function (l) { return l.trim(); }).filter(Boolean);
-  var observed = lines.map(function (line) {
-    var parts = line.split(':');
-    if (parts.length < 2) return null;
-    var pct = parseFloat(parts[parts.length - 1]);
-    var name = parts.slice(0, parts.length - 1).join(':').trim();
-    return isNaN(pct) ? null : { name: name, pct: pct };
-  }).filter(Boolean);
-
-  if (!observed.length) { statusEl.textContent = 'Paste at least one line as "Species name: percent".'; return; }
-
-  btn.disabled = true; btn.textContent = 'Comparing…';
-  statusEl.textContent = 'Fetching site data…';
-
-  try {
-    var geo = addrInput ? await geocode(addrInput) : lastGeo;
-    if (!geo) throw new Error('No address given, and no previous address to reuse. Enter an address above or check a site first.');
-
-    var results = await Promise.all([fetchClimate(geo.lat, geo.lon), fetchSoil(geo.lat, geo.lon), fetchSlope(geo.lat, geo.lon)]);
-    var climate = results[0], soil = results[1], slopeData = results[2];
-    if (!climate) throw new Error('Climate data unavailable for this address.');
-
-    var baseN = soil ? soil.nitrogen : null;
-    var effectiveNitrogen = (baseN != null || fertFreq > 0) ? Math.min(8, (baseN != null ? baseN : 1.5) + fertFreq * 0.4) : null;
-    var site = {
-      rain: climate.summerPrecipIn, gdd: climate.gdd,
-      ph: soil ? soil.ph : null, cec: soil ? soil.cec : null, nitrogen: effectiveNitrogen,
-      clayPct: soil ? soil.clay : null, slopePct: slopeData ? slopeData.slopePct : null,
-      shadePct: shadePct, trafficPct: 20, mowPct: Math.min(100, (mowFreq / 52) * 100)
-    };
-
-    var matched = [], unmatched = [];
-    observed.forEach(function (o) {
-      var p = findPlant(o.name);
-      if (p) matched.push({ name: p.name, pct: o.pct, si: siScore(site, p).total });
-      else unmatched.push(o.name);
-    });
-
-    var html = '<div class="stat-chip" style="display:block;margin-bottom:10px">Site: ' + geo.name + '</div>';
-
-    if (matched.length >= 2) {
-      var rho = spearman(matched.map(function (m) { return m.pct; }), matched.map(function (m) { return m.si; }));
-      var verdict = rho >= 0.6 ? '✅ Strong agreement — species this tool scores higher really did dominate.'
-        : rho >= 0.3 ? '🟡 Some agreement — directionally right, but not tight.'
-        : rho >= -0.3 ? '⚠️ Little to no relationship — worth investigating which species are driving the miss.'
-        : '❌ Predictions ran backwards from what was observed — a real signal to recalibrate.';
-      html += '<div class="detail-row" style="font-weight:700">Spearman rank correlation: ' + rho.toFixed(2) + '</div>'
-        + '<div class="section-sub" style="margin-bottom:12px">' + verdict + '</div>';
-    } else {
-      html += '<div class="section-sub" style="margin-bottom:12px">Need at least 2 matched species for a correlation — showing what matched below.</div>';
-    }
-
-    matched.sort(function (a, b) { return b.pct - a.pct; });
-    html += matched.map(function (m) {
-      return '<div class="detail-row"><span class="detail-label">' + m.name + '</span>'
-        + '<span class="detail-val" style="white-space:nowrap">observed ' + m.pct + '% · predicted SI ' + m.si + '</span></div>';
-    }).join('');
-
-    if (unmatched.length) {
-      html += '<div class="section-sub" style="margin-top:12px">Not in this tool\'s 90-species list (couldn\'t be scored): ' + unmatched.join(', ') + '</div>';
-    }
-
-    resultsEl.innerHTML = html;
-    statusEl.textContent = 'Done.';
-  } catch (e) {
-    statusEl.textContent = 'Comparison failed: ' + e.message;
-  }
-  btn.disabled = false; btn.textContent = 'Compare to observed data';
-}
 </script>
-</body>
-</html>
+</body></html>
